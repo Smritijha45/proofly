@@ -115,7 +115,7 @@ export default async function PublicCaseStudyPage({
   const showBranding = !(profile.plan === "pro" && profile.hide_branding);
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F5F6F8]">
+    <div className="min-h-screen bg-[#07080A] text-[#ECEEF2]">
       <ViewTracker
         profileId={profile.id}
         projectId={project.id}
@@ -125,7 +125,7 @@ export default async function PublicCaseStudyPage({
       <article className="mx-auto max-w-4xl px-6 py-12 sm:py-20">
         <Link
           href={`/p/${profile.username}`}
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#9298A5] transition-colors hover:text-[#F5F6F8]"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#8E95A2] transition-colors hover:text-[#ECEEF2]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to {profile.full_name || `@${profile.username}`}
@@ -134,16 +134,16 @@ export default async function PublicCaseStudyPage({
         <header className="mt-8">
           <div className="flex flex-wrap items-center gap-2.5">
             <Badge variant="accent">{project.category}</Badge>
-            <span className="text-xs text-[#666D79]">
+            <span className="text-xs text-[#5C626E]">
               Updated {formatDate(project.updated_at)}
             </span>
           </div>
 
-          <h1 className="mt-5 text-3xl font-semibold tracking-[-0.03em] text-[#F5F6F8] sm:text-5xl sm:leading-[1.1]">
+          <h1 className="mt-5 text-2xl font-semibold tracking-[-0.025em] text-[#ECEEF2] sm:text-4xl sm:leading-[1.15]">
             {project.title}
           </h1>
 
-          <p className="mt-5 text-lg leading-relaxed text-[#9298A5]">
+          <p className="mt-5 text-lg leading-relaxed text-[#8E95A2]">
             {project.description}
           </p>
 
@@ -151,12 +151,12 @@ export default async function PublicCaseStudyPage({
             <div className="text-sm">
               <Link
                 href={`/p/${profile.username}`}
-                className="font-medium text-[#F5F6F8] hover:text-[#A9B9FF]"
+                className="font-medium text-[#ECEEF2] hover:text-[#C4D1E6]"
               >
                 {profile.full_name || profile.username}
               </Link>
               {profile.headline && (
-                <span className="ml-2 hidden text-xs text-[#666D79] sm:inline">
+                <span className="ml-2 hidden text-xs text-[#5C626E] sm:inline">
                   · {profile.headline}
                 </span>
               )}
@@ -184,7 +184,7 @@ export default async function PublicCaseStudyPage({
         </header>
 
         {project.cover_image && (
-          <div className="mt-10 relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/[0.1] bg-[#101216]">
+          <div className="mt-10 relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/[0.1] bg-[#0C0E11]">
             <Image
               src={project.cover_image}
               alt={project.title}
@@ -199,7 +199,7 @@ export default async function PublicCaseStudyPage({
         <div className="mt-14 space-y-12">
           {project.problem && (
             <section>
-              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#7C9CFF]">
+              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#9BB0D3]">
                 Problem
               </h2>
               <NarrativeParagraphs text={project.problem} />
@@ -208,7 +208,7 @@ export default async function PublicCaseStudyPage({
 
           {project.solution && (
             <section>
-              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#7C9CFF]">
+              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#9BB0D3]">
                 Solution
               </h2>
               <NarrativeParagraphs text={project.solution} />
@@ -217,7 +217,7 @@ export default async function PublicCaseStudyPage({
 
           {project.implementation_details && (
             <section>
-              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#7C9CFF]">
+              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#9BB0D3]">
                 Implementation Details
               </h2>
               <NarrativeParagraphs text={project.implementation_details} />
@@ -226,16 +226,16 @@ export default async function PublicCaseStudyPage({
 
           {project.outcomes?.length > 0 && (
             <section>
-              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#7C9CFF]">
+              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#9BB0D3]">
                 Key Outcomes
               </h2>
               <ul className="mt-5 grid gap-3">
                 {project.outcomes.map((outcome, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#101216] p-4 text-sm text-[#E4E7EE]"
+                    className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#0C0E11] p-4 text-sm text-[#E4E7EE]"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#7C9CFF]" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#9BB0D3]" />
                     <span>{outcome}</span>
                   </li>
                 ))}
@@ -245,14 +245,14 @@ export default async function PublicCaseStudyPage({
 
           {project.tech_stack?.length > 0 && (
             <section>
-              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#7C9CFF]">
+              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#9BB0D3]">
                 Technology Stack
               </h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.tech_stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-lg border border-white/[0.09] bg-[#15181E] px-3 py-1.5 font-mono text-xs text-[#D6DAE2]"
+                    className="rounded-lg border border-white/[0.09] bg-[#111317] px-3 py-1.5 font-mono text-xs text-[#D6DAE2]"
                   >
                     {tech}
                   </span>
@@ -263,7 +263,7 @@ export default async function PublicCaseStudyPage({
 
           {project.screenshots?.length > 0 && (
             <section>
-              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#7C9CFF]">
+              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#9BB0D3]">
                 Screenshots
               </h2>
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
@@ -273,7 +273,7 @@ export default async function PublicCaseStudyPage({
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-white/[0.09] bg-[#101216]"
+                    className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-white/[0.09] bg-[#0C0E11]"
                   >
                     <Image
                       src={url}
@@ -290,24 +290,24 @@ export default async function PublicCaseStudyPage({
 
           {testimonials.length > 0 && (
             <section className="space-y-4">
-              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#7C9CFF]">
+              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#9BB0D3]">
                 Client Testimonial{testimonials.length > 1 ? "s" : ""}
               </h2>
               {testimonials.map((t) => (
                 <div
                   key={t.id}
-                  className="rounded-2xl border border-[#7C9CFF]/25 bg-gradient-to-br from-[#161B26] to-[#101216] p-7 sm:p-9"
+                  className="rounded-xl border border-[#9BB0D3]/25 glass-card p-7 sm:p-9"
                 >
-                  <Quote className="h-6 w-6 text-[#7C9CFF]/70" />
-                  <blockquote className="mt-4 font-serif text-2xl italic leading-relaxed text-[#F5F6F8]">
+                  <Quote className="h-6 w-6 text-[#9BB0D3]/70" />
+                  <blockquote className="mt-4 font-serif text-2xl italic leading-relaxed text-[#ECEEF2]">
                     “{t.feedback}”
                   </blockquote>
                   <div className="mt-5 text-sm">
-                    <span className="font-medium text-[#F5F6F8]">
+                    <span className="font-medium text-[#ECEEF2]">
                       {t.client_name}
                     </span>
-                    <span className="mx-2 text-[#666D79]">·</span>
-                    <span className="text-[#9298A5]">
+                    <span className="mx-2 text-[#5C626E]">·</span>
+                    <span className="text-[#8E95A2]">
                       {t.client_role}
                       {t.company ? `, ${t.company}` : ""}
                     </span>
@@ -321,14 +321,14 @@ export default async function PublicCaseStudyPage({
         <footer className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-8 sm:flex-row">
           <Link
             href={`/p/${profile.username}`}
-            className="text-xs text-[#9298A5] hover:text-[#F5F6F8]"
+            className="text-xs text-[#8E95A2] hover:text-[#ECEEF2]"
           >
             View more work by {profile.full_name || `@${profile.username}`}
           </Link>
           {showBranding && (
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#101216] px-3 py-1.5 text-xs text-[#9298A5] hover:border-white/[0.16] hover:text-[#F5F6F8]"
+              className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#0C0E11] px-3 py-1.5 text-xs text-[#8E95A2] hover:border-white/[0.16] hover:text-[#ECEEF2]"
             >
               Published on <ProoflyLogo href={null} size="sm" />
             </Link>

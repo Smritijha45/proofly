@@ -30,14 +30,14 @@ function StatusCard({
   description: string;
 }) {
   return (
-    <div className="rounded-2xl border border-white/[0.1] bg-[#101216] p-8 text-center">
+    <div className="rounded-xl border border-white/[0.1] bg-[#0C0E11] p-8 text-center">
       <div
-        className={`mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-white/[0.1] bg-[#1B1F27] ${iconColor}`}
+        className={`mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-white/[0.1] bg-[#171A20] ${iconColor}`}
       >
         <Icon className="h-5 w-5" />
       </div>
-      <h1 className="text-xl font-semibold text-[#F5F6F8]">{title}</h1>
-      <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#9298A5]">
+      <h1 className="text-xl font-semibold text-[#ECEEF2]">{title}</h1>
+      <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#8E95A2]">
         {description}
       </p>
       <div className="mt-7">
@@ -135,19 +135,19 @@ export default async function RequestTestimonialPage({
       const ownerName = owner?.full_name || owner?.username || "the creator";
 
       content = (
-        <div className="rounded-2xl border border-white/[0.1] bg-[#101216]/90 p-7 sm:p-9 shadow-[0_32px_90px_-32px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+        <div className="rounded-xl border border-white/[0.1] bg-[#0C0E11]/90 p-7 sm:p-9 shadow-[0_32px_90px_-32px_rgba(0,0,0,0.9)] backdrop-blur-xl">
           <div className="mb-7">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7C9CFF]/30 bg-[#7C9CFF]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#A9B9FF]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#9BB0D3]/30 bg-[#9BB0D3]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#C4D1E6]">
               <Lock className="h-3 w-3" />
               Secure one-time link
             </span>
-            <h1 className="mt-4 text-2xl font-semibold tracking-tight text-[#F5F6F8] sm:text-3xl">
+            <h1 className="mt-4 text-2xl font-semibold tracking-tight text-[#ECEEF2] sm:text-3xl">
               Share feedback on{" "}
-              <span className="font-serif italic font-normal text-[#A9B9FF]">
+              <span className="font-serif italic font-normal text-[#C4D1E6]">
                 {projectTitle}
               </span>
             </h1>
-            <p className="mt-2 text-sm text-[#9298A5]">
+            <p className="mt-2 text-sm text-[#8E95A2]">
               {ownerName} invited you to leave a short client testimonial. No account is required.
             </p>
           </div>
@@ -164,8 +164,8 @@ export default async function RequestTestimonialPage({
   }
 
   return (
-    <div className="relative min-h-screen bg-[#08090B] flex flex-col justify-between px-6 py-10">
-      <div className="pointer-events-none absolute inset-0 hero-glow opacity-60" />
+    <div className="relative min-h-screen bg-[#07080A] flex flex-col justify-between px-6 py-10">
+      <div className="pointer-events-none absolute inset-0 hero-surface-wash opacity-60" />
 
       <div className="relative mx-auto flex w-full max-w-2xl items-center justify-center">
         <ProoflyLogo href="/" size="sm" />
@@ -173,7 +173,7 @@ export default async function RequestTestimonialPage({
 
       <main className="relative mx-auto my-12 w-full max-w-xl">{content}</main>
 
-      <div className="relative text-center text-xs text-[#666D79]">
+      <div className="relative text-center text-xs text-[#5C626E]">
         Powered by Proofly · Show the work. Not just the words.
       </div>
     </div>

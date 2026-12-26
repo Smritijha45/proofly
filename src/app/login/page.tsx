@@ -22,7 +22,7 @@ export default function LoginPage() {
       footer={
         <>
           New to Proofly?{" "}
-          <Link href="/signup" className="font-medium text-[#A9B9FF] hover:underline">
+          <Link href="/signup" className="font-medium text-[#C4D1E6] hover:underline">
             Create an account
           </Link>
         </>

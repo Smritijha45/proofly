@@ -7,33 +7,32 @@ import { ProoflyLogo } from "@/components/shared/logo";
 import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
-  { label: "Product", href: "/#features" },
+  { label: "Product", href: "/#product" },
   { label: "How it works", href: "/#how-it-works" },
   { label: "Examples", href: "/#examples" },
-  { label: "Pricing", href: "/#pricing" },
 ];
 
 export function MarketingNavbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-white/[0.07] bg-[#08090B]/75 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <ProoflyLogo href="/" />
+    <header className="glass-nav sticky top-0 z-40 w-full">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5 sm:px-6">
+        <ProoflyLogo href="/" size="sm" />
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm text-[#9298A5] transition-colors hover:text-[#F5F6F8]"
+              className="text-[13px] text-[#8E95A2] transition-colors hover:text-[#ECEEF2]"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden items-center gap-2 md:flex">
           <Button asChild variant="ghost" size="sm" className="text-[13px]">
             <Link href="/login">Login</Link>
           </Button>
@@ -44,7 +43,7 @@ export function MarketingNavbar() {
 
         <button
           type="button"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.1] text-[#C4C9D4] hover:bg-white/[0.05] md:hidden"
+          className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-lg border border-white/[0.1] text-[#C8CDD6] transition-colors hover:bg-white/[0.05] md:hidden cursor-pointer"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle navigation menu"
           aria-expanded={open}
@@ -54,14 +53,14 @@ export function MarketingNavbar() {
       </div>
 
       {open && (
-        <div className="border-t border-white/[0.07] bg-[#0B0D11] px-6 py-4 md:hidden">
-          <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
+        <div className="border-t border-white/[0.07] bg-[#0B0D10]/95 px-5 py-4 backdrop-blur-xl md:hidden animate-fade-up">
+          <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="py-1.5 text-sm text-[#C4C9D4] hover:text-[#F5F6F8]"
+                className="rounded-md px-2 py-2 text-sm text-[#C8CDD6] hover:bg-white/[0.04] hover:text-[#ECEEF2]"
               >
                 {item.label}
               </Link>

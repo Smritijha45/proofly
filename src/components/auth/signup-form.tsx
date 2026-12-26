@@ -74,7 +74,7 @@ export function SignupForm({ configured }: { configured: boolean }) {
           Check your email
         </div>
         <p className="text-[#C4C9D4] leading-relaxed">
-          We sent a verification link to <span className="font-medium text-[#F5F6F8]">{email}</span>. Open it to confirm your account and complete your Proofly profile setup.
+          We sent a verification link to <span className="font-medium text-[#ECEEF2]">{email}</span>. Open it to confirm your account and complete your Proofly profile setup.
         </p>
       </div>
     );

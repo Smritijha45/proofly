@@ -15,7 +15,7 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-black/70 backdrop-blur-sm transition-opacity",
+      "dialog-overlay fixed inset-0 z-50 bg-black/68 backdrop-blur-[6px]",
       className
     )}
     {...props}
@@ -32,14 +32,14 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/[0.12] bg-[#15181E] p-6 text-[#F5F6F8] shadow-[0_32px_90px_-24px_rgba(0,0,0,0.9)] focus:outline-none",
+        "dialog-content fixed left-1/2 top-1/2 z-50 max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-white/[0.11] bg-[#111317]/90 p-6 text-[#ECEEF2] shadow-[0_28px_80px_-24px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl focus:outline-none",
         className
       )}
       {...props}
     >
       {children}
       <DialogPrimitive.Close
-        className="absolute right-4 top-4 rounded-lg p-1.5 text-[#9298A5] transition-colors hover:bg-white/[0.06] hover:text-[#F5F6F8] focus:outline-none focus:ring-2 focus:ring-[#7C9CFF]/40 cursor-pointer"
+        className="absolute right-4 top-4 rounded-md p-1.5 text-[#8E95A2] transition-colors hover:bg-white/[0.06] hover:text-[#ECEEF2] focus:outline-none focus:ring-2 focus:ring-[#9BB0D3]/40 cursor-pointer"
         aria-label="Close"
       >
         <X className="h-4 w-4" />
@@ -50,7 +50,7 @@ const DialogContent = React.forwardRef<
 DialogContent.displayName = "DialogContent";
 
 function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("flex flex-col gap-1.5 text-left mb-4", className)} {...props} />;
+  return <div className={cn("mb-4 flex flex-col gap-1 text-left", className)} {...props} />;
 }
 
 function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
@@ -68,7 +68,7 @@ const DialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("text-lg font-semibold tracking-tight text-[#F5F6F8]", className)}
+    className={cn("text-base font-semibold tracking-tight text-[#ECEEF2]", className)}
     {...props}
   />
 ));
@@ -80,7 +80,7 @@ const DialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("text-sm text-[#9298A5]", className)}
+    className={cn("text-sm text-[#8E95A2]", className)}
     {...props}
   />
 ));

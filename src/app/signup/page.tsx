@@ -6,7 +6,7 @@ import { isSupabaseConfigured } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "Sign up",
-  description: "Create your Proofly proof-of-work profile.",
+  description: "Create your Proofly proof-of-work workspace.",
 };
 
 export const dynamic = "force-dynamic";
@@ -17,11 +17,11 @@ export default function SignupPage() {
   return (
     <AuthShell
       title="Create your Proofly"
-      subtitle="Start free with up to 3 structured case studies and secure testimonial links."
+      subtitle="Publish structured case studies and collect client-approved feedback."
       footer={
         <>
           Already have an account?{" "}
-          <Link href="/login" className="font-medium text-[#A9B9FF] hover:underline">
+          <Link href="/login" className="font-medium text-[#ECEEF2] underline-offset-4 hover:underline">
             Sign in
           </Link>
         </>

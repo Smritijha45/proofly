@@ -37,13 +37,13 @@ export default async function ExampleCaseStudyPage({
   if (!study) notFound();
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F5F6F8]">
+    <div className="min-h-screen bg-[#07080A] text-[#ECEEF2]">
       <MarketingNavbar />
 
       <article className="mx-auto max-w-4xl px-6 py-14 sm:py-20">
         <Link
           href="/#examples"
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#9298A5] transition-colors hover:text-[#F5F6F8]"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#8E95A2] transition-colors hover:text-[#ECEEF2]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to example showcase
@@ -53,30 +53,30 @@ export default async function ExampleCaseStudyPage({
           <div className="flex flex-wrap items-center gap-2.5">
             <Badge variant="accent">{study.category}</Badge>
             <Badge variant="warning">Illustrative Sample Preview</Badge>
-            <span className="text-xs text-[#666D79]">{study.timeline}</span>
+            <span className="text-xs text-[#5C626E]">{study.timeline}</span>
           </div>
 
-          <h1 className="mt-5 text-3xl font-semibold tracking-[-0.03em] text-[#F5F6F8] sm:text-5xl sm:leading-[1.1]">
+          <h1 className="mt-5 text-2xl font-semibold tracking-[-0.025em] text-[#ECEEF2] sm:text-4xl sm:leading-[1.15]">
             {study.title}
           </h1>
 
-          <p className="mt-5 text-lg leading-relaxed text-[#9298A5]">
+          <p className="mt-4 text-base leading-relaxed text-[#8E95A2]">
             {study.description}
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-y border-white/[0.08] py-4 text-xs text-[#9298A5]">
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-y border-white/[0.08] py-4 text-xs text-[#8E95A2]">
             <div>
-              <span className="font-medium text-[#F5F6F8]">{study.authorName}</span>
-              <span className="mx-2 text-[#666D79]">·</span>
+              <span className="font-medium text-[#ECEEF2]">{study.authorName}</span>
+              <span className="mx-2 text-[#5C626E]">·</span>
               <span>{study.authorRole}</span>
             </div>
-            <div className="font-mono text-[11px] text-[#666D79]">
+            <div className="font-mono text-[11px] text-[#5C626E]">
               Sample template layout
             </div>
           </div>
         </header>
 
-        <div className="mt-10 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#101216]">
+        <div className="mt-10 overflow-hidden rounded-xl border border-white/[0.09] bg-[#0C0E11]">
           <Image
             src={study.coverImage}
             alt={study.title}
@@ -87,45 +87,45 @@ export default async function ExampleCaseStudyPage({
           />
         </div>
 
-        <div className="mt-14 space-y-12">
+        <div className="mt-12 space-y-11">
           <section>
-            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#7C9CFF]">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8E95A2]">
               01 · The Problem
             </h2>
-            <div className="case-prose mt-4">
+            <div className="case-prose mt-3.5">
               <p>{study.problem}</p>
             </div>
           </section>
 
           <section>
-            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#7C9CFF]">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8E95A2]">
               02 · Solution & Architecture
             </h2>
-            <div className="case-prose mt-4">
+            <div className="case-prose mt-3.5">
               <p>{study.solution}</p>
             </div>
           </section>
 
           <section>
-            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#7C9CFF]">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8E95A2]">
               03 · Implementation Details
             </h2>
-            <div className="case-prose mt-4">
+            <div className="case-prose mt-3.5">
               <p>{study.implementationDetails}</p>
             </div>
           </section>
 
           <section>
-            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#7C9CFF]">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8E95A2]">
               04 · Key Outcomes
             </h2>
-            <ul className="mt-5 grid gap-3">
+            <ul className="mt-4 divide-y divide-white/[0.07] border-y border-white/[0.07]">
               {study.outcomes.map((outcome) => (
                 <li
                   key={outcome}
-                  className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#101216] p-4 text-sm text-[#E4E7EE]"
+                  className="flex items-start gap-3 py-3.5 text-sm text-[#DCE0E7]"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#7C9CFF]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#9BB0D3]" />
                   <span>{outcome}</span>
                 </li>
               ))}
@@ -133,14 +133,14 @@ export default async function ExampleCaseStudyPage({
           </section>
 
           <section>
-            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#7C9CFF]">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8E95A2]">
               05 · Technology Stack
             </h2>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-3.5 flex flex-wrap gap-2">
               {study.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-lg border border-white/[0.09] bg-[#15181E] px-3 py-1.5 font-mono text-xs text-[#D6DAE2]"
+                  className="rounded-md border border-white/[0.08] bg-[#111317] px-2.5 py-1 font-mono text-xs text-[#C8CDD6]"
                 >
                   {tech}
                 </span>
@@ -148,30 +148,30 @@ export default async function ExampleCaseStudyPage({
             </div>
           </section>
 
-          <section className="rounded-2xl border border-[#7C9CFF]/25 bg-gradient-to-br from-[#161B26] to-[#101216] p-7 sm:p-9">
-            <Quote className="h-6 w-6 text-[#7C9CFF]/70" />
-            <blockquote className="mt-4 font-serif text-2xl italic leading-relaxed text-[#F5F6F8]">
+          <section className="glass-card rounded-xl p-6 sm:p-8">
+            <Quote className="h-5 w-5 text-[#8E95A2]" />
+            <blockquote className="mt-3.5 font-serif text-xl italic leading-relaxed text-[#ECEEF2] sm:text-2xl">
               “{study.sampleQuote.text}”
             </blockquote>
-            <div className="mt-5 text-sm">
-              <span className="font-medium text-[#F5F6F8]">
+            <div className="mt-4 text-xs">
+              <span className="font-medium text-[#ECEEF2]">
                 {study.sampleQuote.author}
               </span>
-              <span className="mx-2 text-[#666D79]">·</span>
-              <span className="text-[#9298A5]">
+              <span className="mx-2 text-[#5C626E]">·</span>
+              <span className="text-[#8E95A2]">
                 {study.sampleQuote.role}, {study.sampleQuote.company}
               </span>
             </div>
           </section>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/[0.09] bg-[#15181E] p-7 sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#111317] p-6 sm:flex-row sm:items-center">
           <div>
-            <h3 className="text-base font-semibold text-[#F5F6F8]">
-              Publish your own case study like this
+            <h3 className="text-[15px] font-semibold text-[#ECEEF2]">
+              Publish your own case study
             </h3>
-            <p className="mt-1 text-sm text-[#9298A5]">
-              Build up to 3 structured case studies free on Proofly.
+            <p className="mt-1 text-xs text-[#8E95A2]">
+              Structure your shipped work and pair it with client-approved testimonials.
             </p>
           </div>
           <Button asChild>

@@ -54,7 +54,7 @@ export default function ForgotPasswordPage() {
       title="Reset your password"
       subtitle="We will email you a secure link to choose a new password."
       footer={
-        <Link href="/login" className="font-medium text-[#A9B9FF] hover:underline">
+        <Link href="/login" className="font-medium text-[#C4D1E6] hover:underline">
           Back to sign in
         </Link>
       }
@@ -66,7 +66,7 @@ export default function ForgotPasswordPage() {
             Reset link sent
           </div>
           <p className="text-[#C4C9D4] leading-relaxed">
-            If an account exists for <span className="text-[#F5F6F8] font-medium">{email}</span>, you will receive a password reset link shortly.
+            If an account exists for <span className="text-[#ECEEF2] font-medium">{email}</span>, you will receive a password reset link shortly.
           </p>
         </div>
       ) : (

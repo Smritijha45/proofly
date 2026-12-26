@@ -121,7 +121,7 @@ export function ProjectsList({
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-[#101216] p-1">
+        <div className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-[#0C0E11] p-1">
           {(["all", "published", "draft"] as FilterStatus[]).map((statusKey) => (
             <button
               key={statusKey}
@@ -129,8 +129,8 @@ export function ProjectsList({
               onClick={() => setFilter(statusKey)}
               className={`rounded-lg px-3 py-1.5 text-xs font-medium capitalize transition-colors cursor-pointer ${
                 filter === statusKey
-                  ? "bg-[#1B1F27] text-[#F5F6F8]"
-                  : "text-[#9298A5] hover:text-[#F5F6F8]"
+                  ? "bg-[#171A20] text-[#ECEEF2]"
+                  : "text-[#8E95A2] hover:text-[#ECEEF2]"
               }`}
             >
               {statusKey}
@@ -139,7 +139,7 @@ export function ProjectsList({
         </div>
 
         <div className="relative w-full sm:w-64">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#666D79]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C626E]" />
           <Input
             placeholder="Search projects or stack..."
             value={query}
@@ -174,7 +174,7 @@ export function ProjectsList({
           {filtered.map((project) => (
             <div
               key={project.id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-[#15181E] transition-colors hover:border-white/[0.16]"
+              className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.09] bg-[#111317] transition-colors hover:border-white/[0.16]"
             >
               <Link
                 href={`/dashboard/projects/${project.id}`}
@@ -189,7 +189,7 @@ export function ProjectsList({
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center text-xs text-[#666D79]">
+                  <div className="flex h-full items-center justify-center text-xs text-[#5C626E]">
                     No cover image uploaded
                   </div>
                 )}
@@ -197,7 +197,7 @@ export function ProjectsList({
 
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-[#A9B9FF]">
+                  <span className="text-xs font-medium text-[#C4D1E6]">
                     {project.category}
                   </span>
                   <Badge
@@ -209,11 +209,11 @@ export function ProjectsList({
 
                 <Link
                   href={`/dashboard/projects/${project.id}`}
-                  className="mt-2.5 text-lg font-semibold tracking-tight text-[#F5F6F8] hover:text-[#A9B9FF]"
+                  className="mt-2.5 text-lg font-semibold tracking-tight text-[#ECEEF2] hover:text-[#C4D1E6]"
                 >
                   {project.title}
                 </Link>
-                <p className="mt-1.5 line-clamp-2 text-sm text-[#9298A5]">
+                <p className="mt-1.5 line-clamp-2 text-sm text-[#8E95A2]">
                   {project.description}
                 </p>
 
@@ -222,7 +222,7 @@ export function ProjectsList({
                     {project.tech_stack.slice(0, 4).map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-md border border-white/[0.08] bg-[#101216] px-2 py-0.5 font-mono text-[11px] text-[#C4C9D4]"
+                        className="rounded-md border border-white/[0.08] bg-[#0C0E11] px-2 py-0.5 font-mono text-[11px] text-[#C4C9D4]"
                       >
                         {tech}
                       </span>
@@ -231,7 +231,7 @@ export function ProjectsList({
                 )}
 
                 <div className="mt-auto pt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] text-xs">
-                  <span className="text-[#666D79]">
+                  <span className="text-[#5C626E]">
                     Updated {formatRelativeTime(project.updated_at)}
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -293,7 +293,7 @@ export function ProjectsList({
             <DialogTitle>Delete project?</DialogTitle>
             <DialogDescription>
               This permanently removes{" "}
-              <span className="font-medium text-[#F5F6F8]">
+              <span className="font-medium text-[#ECEEF2]">
                 {deleteTarget?.title}
               </span>{" "}
               and any attached testimonials.

@@ -31,15 +31,15 @@ export default async function ProjectsPage() {
     <div className="space-y-8 animate-fade-up">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#666D79]">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#5C626E]">
             Case studies
           </p>
-          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#F5F6F8] sm:text-3xl">
+          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#ECEEF2] sm:text-3xl">
             My Projects
           </h1>
-          <p className="mt-1 text-sm text-[#9298A5]">
+          <p className="mt-1 text-sm text-[#8E95A2]">
             {plan === "free"
-              ? `${projects.length} of ${FREE_PROJECT_LIMIT} case studies used on the Free plan.`
+              ? `${projects.length} of ${FREE_PROJECT_LIMIT} case studies created.`
               : `${projects.length} case studies in your workspace.`}
           </p>
         </div>

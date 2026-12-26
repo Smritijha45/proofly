@@ -138,8 +138,8 @@ export function OnboardingForm({
 
       <div className="space-y-2">
         <Label htmlFor="username">Public Proofly URL</Label>
-        <div className="flex items-center overflow-hidden rounded-xl border border-white/[0.1] bg-[#101216] focus-within:border-[#7C9CFF]/60 focus-within:ring-2 focus-within:ring-[#7C9CFF]/20">
-          <span className="border-r border-white/[0.08] bg-[#15181E] px-3 py-2.5 font-mono text-xs text-[#666D79]">
+        <div className="flex items-center overflow-hidden rounded-xl border border-white/[0.1] bg-[#0C0E11] focus-within:border-[#9BB0D3]/60 focus-within:ring-2 focus-within:ring-[#9BB0D3]/20">
+          <span className="border-r border-white/[0.08] bg-[#111317] px-3 py-2.5 font-mono text-xs text-[#5C626E]">
             proofly.app/p/
           </span>
           <input
@@ -150,7 +150,7 @@ export function OnboardingForm({
             onChange={(e) =>
               setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))
             }
-            className="h-10 w-full bg-transparent px-3 font-mono text-sm text-[#F5F6F8] placeholder:text-[#666D79] focus:outline-none"
+            className="h-10 w-full bg-transparent px-3 font-mono text-sm text-[#ECEEF2] placeholder:text-[#5C626E] focus:outline-none"
             required
           />
         </div>

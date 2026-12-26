@@ -117,7 +117,7 @@ export function ProjectEditorForm({
     setError(null);
 
     if (!isEditing && !canCreateMore) {
-      setError(`Free plan allows up to ${projectLimit} projects. Delete a draft or upgrade when Pro billing launches.`);
+      setError(`Your workspace allows up to ${projectLimit} projects. Remove an existing project to add a new one.`);
       return;
     }
 
@@ -258,13 +258,13 @@ export function ProjectEditorForm({
         <div>
           <Link
             href="/dashboard/projects"
-            className="inline-flex items-center gap-1.5 text-xs text-[#9298A5] hover:text-[#F5F6F8]"
+            className="inline-flex items-center gap-1.5 text-xs text-[#8E95A2] hover:text-[#ECEEF2]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to projects
           </Link>
           <div className="mt-2 flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl font-semibold tracking-tight text-[#F5F6F8]">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#ECEEF2]">
               {isEditing ? "Edit case study" : "New case study"}
             </h1>
             <Badge variant={status === "published" ? "success" : "default"}>
@@ -319,8 +319,8 @@ export function ProjectEditorForm({
       )}
 
       {!isEditing && !canCreateMore && (
-        <div className="rounded-xl border border-amber-400/25 bg-amber-400/10 p-4 text-sm text-amber-200">
-          You have reached the Free plan limit of {projectLimit} projects. Remove an existing project to create a new one, or stay tuned for Pro billing.
+        <div className="rounded-xl border border-amber-300/20 bg-amber-300/[0.08] p-4 text-sm text-amber-200">
+          Your workspace has reached the limit of {projectLimit} projects. Remove an existing project to create a new one.
         </div>
       )}
 
@@ -368,10 +368,10 @@ export function ProjectEditorForm({
                     id="category"
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="flex h-10 w-full rounded-xl border border-white/[0.1] bg-[#101216] px-3.5 text-sm text-[#F5F6F8] focus-visible:outline-none focus-visible:border-[#7C9CFF]/60"
+                    className="flex h-10 w-full rounded-xl border border-white/[0.1] bg-[#0C0E11] px-3.5 text-sm text-[#ECEEF2] focus-visible:outline-none focus-visible:border-[#9BB0D3]/60"
                   >
                     {PROJECT_CATEGORIES.map((cat) => (
-                      <option key={cat} value={cat} className="bg-[#101216]">
+                      <option key={cat} value={cat} className="bg-[#0C0E11]">
                         {cat}
                       </option>
                     ))}
@@ -382,7 +382,7 @@ export function ProjectEditorForm({
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <Label htmlFor="description">Short description</Label>
-                  <span className="font-mono text-[11px] text-[#666D79]">
+                  <span className="font-mono text-[11px] text-[#5C626E]">
                     {description.length}/360
                   </span>
                 </div>
@@ -470,13 +470,13 @@ export function ProjectEditorForm({
                   {outcomes.map((item, idx) => (
                     <li
                       key={`${item}-${idx}`}
-                      className="flex items-start justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#101216] px-3.5 py-2.5 text-sm text-[#E4E7EE]"
+                      className="flex items-start justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0C0E11] px-3.5 py-2.5 text-sm text-[#E4E7EE]"
                     >
                       <span>{item}</span>
                       <button
                         type="button"
                         onClick={() => setOutcomes(outcomes.filter((_, i) => i !== idx))}
-                        className="text-[#666D79] hover:text-rose-300 cursor-pointer"
+                        className="text-[#5C626E] hover:text-rose-300 cursor-pointer"
                         aria-label="Remove outcome"
                       >
                         <X className="h-4 w-4" />
@@ -555,10 +555,10 @@ export function ProjectEditorForm({
                 />
               </div>
 
-              <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#101216] px-4 py-3">
+              <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0C0E11] px-4 py-3">
                 <div>
-                  <p className="text-sm font-medium text-[#F5F6F8]">Feature on profile</p>
-                  <p className="text-xs text-[#666D79]">Pin near the top of /p/{username || "you"}</p>
+                  <p className="text-sm font-medium text-[#ECEEF2]">Feature on profile</p>
+                  <p className="text-xs text-[#5C626E]">Pin near the top of /p/{username || "you"}</p>
                 </div>
                 <Switch
                   checked={isFeatured}
@@ -595,13 +595,13 @@ export function ProjectEditorForm({
                   {techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#101216] px-2.5 py-1 font-mono text-xs text-[#D6DAE2]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#0C0E11] px-2.5 py-1 font-mono text-xs text-[#D6DAE2]"
                     >
                       {tech}
                       <button
                         type="button"
                         onClick={() => setTechStack(techStack.filter((t) => t !== tech))}
-                        className="text-[#666D79] hover:text-[#F5F6F8] cursor-pointer"
+                        className="text-[#5C626E] hover:text-[#ECEEF2] cursor-pointer"
                         aria-label={`Remove ${tech}`}
                       >
                         <X className="h-3 w-3" />
@@ -642,7 +642,7 @@ export function ProjectEditorForm({
           <DialogHeader>
             <DialogTitle>Delete this project?</DialogTitle>
             <DialogDescription>
-              This permanently removes <span className="text-[#F5F6F8] font-medium">{title}</span> and any testimonials attached to it. This cannot be undone.
+              This permanently removes <span className="text-[#ECEEF2] font-medium">{title}</span> and any testimonials attached to it. This cannot be undone.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

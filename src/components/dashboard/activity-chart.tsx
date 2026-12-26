@@ -20,60 +20,61 @@ export function ActivityChart({ data }: { data: ActivityChartPoint[] }) {
 
   if (!hasViews) {
     return (
-      <div className="flex h-[220px] flex-col items-center justify-center rounded-xl border border-dashed border-white/[0.09] bg-[#101216]/60 px-6 text-center">
-        <p className="text-sm font-medium text-[#C4C9D4]">
+      <div className="flex h-[210px] flex-col items-center justify-center rounded-lg border border-dashed border-white/[0.09] bg-[#0C0E11] px-6 text-center">
+        <p className="text-[13px] font-medium text-[#C8CDD6]">
           No public views recorded yet
         </p>
-        <p className="mt-1 max-w-xs text-xs text-[#666D79]">
-          Share your Proofly profile or published case study links to start seeing real view trends here.
+        <p className="mt-1 max-w-xs text-xs text-[#5C626E]">
+          Share your public profile or case study URL to track views over the last 14 days.
         </p>
       </div>
     );
   }
 
   return (
-    <div className="h-[220px] w-full">
+    <div className="h-[210px] w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 10, right: 12, left: -24, bottom: 0 }}>
+        <AreaChart data={data} margin={{ top: 10, right: 10, left: -24, bottom: 0 }}>
           <defs>
             <linearGradient id="prooflyViewsGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#7C9CFF" stopOpacity={0.32} />
-              <stop offset="100%" stopColor="#7C9CFF" stopOpacity={0.0} />
+              <stop offset="0%" stopColor="#9BB0D3" stopOpacity={0.22} />
+              <stop offset="100%" stopColor="#9BB0D3" stopOpacity={0.0} />
             </linearGradient>
           </defs>
           <CartesianGrid
             strokeDasharray="3 3"
             vertical={false}
-            stroke="rgba(255,255,255,0.06)"
+            stroke="rgba(255,255,255,0.05)"
           />
           <XAxis
             dataKey="date"
-            tick={{ fill: "#666D79", fontSize: 11 }}
+            tick={{ fill: "#5C626E", fontSize: 11 }}
             axisLine={false}
             tickLine={false}
           />
           <YAxis
             allowDecimals={false}
-            tick={{ fill: "#666D79", fontSize: 11 }}
+            tick={{ fill: "#5C626E", fontSize: 11 }}
             axisLine={false}
             tickLine={false}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: "#15181E",
-              border: "1px solid rgba(255,255,255,0.12)",
-              borderRadius: "12px",
-              color: "#F5F6F8",
+              backgroundColor: "rgba(17, 19, 23, 0.92)",
+              backdropFilter: "blur(10px)",
+              border: "1px solid rgba(255,255,255,0.1)",
+              borderRadius: "8px",
+              color: "#ECEEF2",
               fontSize: "12px",
             }}
-            labelStyle={{ color: "#9298A5", marginBottom: "4px" }}
+            labelStyle={{ color: "#8E95A2", marginBottom: "4px" }}
           />
           <Area
             type="monotone"
             dataKey="views"
             name="Views"
-            stroke="#7C9CFF"
-            strokeWidth={2}
+            stroke="#9BB0D3"
+            strokeWidth={1.75}
             fill="url(#prooflyViewsGradient)"
           />
         </AreaChart>

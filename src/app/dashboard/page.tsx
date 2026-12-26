@@ -144,13 +144,13 @@ export default async function DashboardPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#666D79]">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#5C626E]">
             Workspace overview
           </p>
-          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#F5F6F8] sm:text-3xl">
+          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#ECEEF2] sm:text-3xl">
             Welcome back, {firstName}
           </h1>
-          <p className="mt-1 text-sm text-[#9298A5]">
+          <p className="mt-1 text-sm text-[#8E95A2]">
             {ctx.profile?.username
               ? `Your public profile is ready at /p/${ctx.profile.username}.`
               : "Claim a username to activate your public Proofly URL."}
@@ -177,9 +177,9 @@ export default async function DashboardPage() {
 
       {/* Onboarding banner if username not set */}
       {!ctx.profile?.username && (
-        <div className="flex flex-col gap-4 rounded-2xl border border-[#7C9CFF]/30 bg-[#7C9CFF]/[0.07] p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 rounded-xl border border-[#9BB0D3]/30 bg-[#9BB0D3]/[0.07] p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-semibold text-[#F5F6F8]">
+            <p className="text-sm font-semibold text-[#ECEEF2]">
               Finish setting up your public profile
             </p>
             <p className="mt-1 text-xs text-[#C4C9D4]">
@@ -198,17 +198,17 @@ export default async function DashboardPage() {
           <CardHeader className="pb-2">
             <CardDescription className="flex items-center justify-between text-xs">
               Total projects
-              <FolderKanban className="h-3.5 w-3.5 text-[#666D79]" />
+              <FolderKanban className="h-3.5 w-3.5 text-[#5C626E]" />
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-semibold tracking-tight text-[#F5F6F8]">
+            <div className="text-3xl font-semibold tracking-tight text-[#ECEEF2]">
               {totalProjects}
             </div>
-            <p className="mt-1 text-xs text-[#666D79]">
+            <p className="mt-1 text-xs text-[#5C626E]">
               {plan === "free"
-                ? `${totalProjects} / ${FREE_PROJECT_LIMIT} on Free plan`
-                : "Unlimited on Pro"}
+                ? `${totalProjects} / ${FREE_PROJECT_LIMIT} slots used`
+                : "Unlimited slots"}
             </p>
           </CardContent>
         </Card>
@@ -217,14 +217,14 @@ export default async function DashboardPage() {
           <CardHeader className="pb-2">
             <CardDescription className="flex items-center justify-between text-xs">
               Published case studies
-              <Globe className="h-3.5 w-3.5 text-[#7C9CFF]" />
+              <Globe className="h-3.5 w-3.5 text-[#9BB0D3]" />
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-semibold tracking-tight text-[#F5F6F8]">
+            <div className="text-3xl font-semibold tracking-tight text-[#ECEEF2]">
               {publishedProjects}
             </div>
-            <p className="mt-1 text-xs text-[#666D79]">
+            <p className="mt-1 text-xs text-[#5C626E]">
               {totalProjects - publishedProjects} draft
               {totalProjects - publishedProjects === 1 ? "" : "s"}
             </p>
@@ -239,14 +239,14 @@ export default async function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-semibold tracking-tight text-[#F5F6F8]">
+            <div className="text-3xl font-semibold tracking-tight text-[#ECEEF2]">
               {pendingTestimonials}
             </div>
-            <p className="mt-1 text-xs text-[#666D79]">
+            <p className="mt-1 text-xs text-[#5C626E]">
               {pendingTestimonials > 0 ? (
                 <Link
                   href="/dashboard/testimonials"
-                  className="text-[#A9B9FF] hover:underline"
+                  className="text-[#C4D1E6] hover:underline"
                 >
                   Review submissions
                 </Link>
@@ -265,10 +265,10 @@ export default async function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-semibold tracking-tight text-[#F5F6F8]">
+            <div className="text-3xl font-semibold tracking-tight text-[#ECEEF2]">
               {approvedTestimonials}
             </div>
-            <p className="mt-1 text-xs text-[#666D79]">
+            <p className="mt-1 text-xs text-[#5C626E]">
               Visible on public pages
             </p>
           </CardContent>
@@ -298,13 +298,13 @@ export default async function DashboardPage() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle>Profile completion</CardTitle>
-              <span className="font-mono text-sm font-medium text-[#A9B9FF]">
+              <span className="font-mono text-sm font-medium text-[#C4D1E6]">
                 {completion.percent}%
               </span>
             </div>
             <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
               <div
-                className="h-full rounded-full bg-[#7C9CFF] transition-all duration-500"
+                className="h-full rounded-full bg-[#9BB0D3] transition-all duration-500"
                 style={{ width: `${completion.percent}%` }}
               />
             </div>
@@ -319,12 +319,12 @@ export default async function DashboardPage() {
                 {item.done ? (
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
                 ) : (
-                  <Circle className="h-4 w-4 shrink-0 text-[#666D79]" />
+                  <Circle className="h-4 w-4 shrink-0 text-[#5C626E]" />
                 )}
                 <span
                   className={
                     item.done
-                      ? "text-[#9298A5] line-through decoration-white/20"
+                      ? "text-[#8E95A2] line-through decoration-white/20"
                       : "text-[#E4E7EE]"
                   }
                 >
@@ -347,9 +347,9 @@ export default async function DashboardPage() {
           </CardHeader>
           <CardContent>
             {recentActivity.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-white/[0.09] bg-[#101216]/60 px-6 py-10 text-center">
+              <div className="rounded-xl border border-dashed border-white/[0.09] bg-[#0C0E11]/60 px-6 py-10 text-center">
                 <p className="text-sm text-[#C4C9D4]">No activity yet</p>
-                <p className="mt-1 text-xs text-[#666D79]">
+                <p className="mt-1 text-xs text-[#5C626E]">
                   Create your first case study or send a testimonial request link to get started.
                 </p>
               </div>
@@ -362,12 +362,12 @@ export default async function DashboardPage() {
                     className="flex items-center justify-between gap-4 py-3.5 transition-colors hover:text-white group"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-[#F5F6F8] group-hover:text-[#A9B9FF]">
+                      <p className="truncate text-sm font-medium text-[#ECEEF2] group-hover:text-[#C4D1E6]">
                         {item.title}
                       </p>
-                      <p className="mt-0.5 text-xs text-[#666D79]">{item.subtitle}</p>
+                      <p className="mt-0.5 text-xs text-[#5C626E]">{item.subtitle}</p>
                     </div>
-                    <span className="shrink-0 font-mono text-[11px] text-[#666D79]">
+                    <span className="shrink-0 font-mono text-[11px] text-[#5C626E]">
                       {formatRelativeTime(item.timestamp)}
                     </span>
                   </Link>
@@ -410,15 +410,15 @@ export default async function DashboardPage() {
               <Link
                 key={action.href}
                 href={action.href}
-                className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#101216] px-4 py-3 transition-colors hover:border-white/[0.16] hover:bg-[#1B1F27]"
+                className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0C0E11] px-4 py-3 transition-colors hover:border-white/[0.16] hover:bg-[#171A20]"
               >
                 <div>
-                  <p className="text-sm font-medium text-[#F5F6F8]">
+                  <p className="text-sm font-medium text-[#ECEEF2]">
                     {action.label}
                   </p>
-                  <p className="text-xs text-[#666D79]">{action.desc}</p>
+                  <p className="text-xs text-[#5C626E]">{action.desc}</p>
                 </div>
-                <ArrowRight className="h-4 w-4 text-[#666D79]" />
+                <ArrowRight className="h-4 w-4 text-[#5C626E]" />
               </Link>
             ))}
           </CardContent>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, CreditCard, Loader2, LogOut, Save } from "lucide-react";
+import { AlertCircle, Loader2, LogOut, Save } from "lucide-react";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 import { usernameSchema } from "@/lib/validators";
@@ -122,13 +122,13 @@ export function SettingsPanel({
   return (
     <div className="space-y-8 animate-fade-up max-w-4xl">
       <div>
-        <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#666D79]">
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#5C626E]">
           Account
         </p>
-        <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#F5F6F8] sm:text-3xl">
+        <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#ECEEF2] sm:text-3xl">
           Settings
         </h1>
-        <p className="mt-1 text-sm text-[#9298A5]">
+        <p className="mt-1 text-sm text-[#8E95A2]">
           Manage your profile image, handle, social links, and subscription status.
         </p>
       </div>
@@ -222,37 +222,17 @@ export function SettingsPanel({
         </Card>
       </form>
 
-      {/* Plan & Billing Foundation */}
+      {/* Workspace status (payment backend remains intact for future activation) */}
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           <div>
-            <CardTitle className="flex items-center gap-2">
-              <CreditCard className="h-4 w-4 text-[#7C9CFF]" />
-              Plan & billing
-            </CardTitle>
+            <CardTitle>Workspace</CardTitle>
             <CardDescription className="mt-1 text-xs">
-              Razorpay subscription webhooks are scaffolded and awaiting live merchant activation.
+              Active status for your Proofly account.
             </CardDescription>
           </div>
-          <Badge variant={plan === "pro" ? "accent" : "default"}>
-            {plan === "pro" ? "Pro" : "Free plan"}
-          </Badge>
+          <Badge>{plan === "pro" ? "Pro" : "Active"}</Badge>
         </CardHeader>
-        <CardContent className="space-y-3 text-sm text-[#9298A5]">
-          <div className="rounded-xl border border-white/[0.08] bg-[#101216] p-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="font-medium text-[#F5F6F8]">
-                {plan === "pro" ? "Proofly Pro" : "Proofly Free"}
-              </p>
-              <p className="text-xs text-[#666D79]">
-                {plan === "pro"
-                  ? "Unlimited projects, templates, testimonials & analytics."
-                  : "Includes 1 public profile, up to 3 projects, and secure testimonial links."}
-              </p>
-            </div>
-            <Badge variant="warning">Checkout not active yet</Badge>
-          </div>
-        </CardContent>
       </Card>
 
       {/* Account info & Logout */}
@@ -262,18 +242,18 @@ export function SettingsPanel({
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2 text-sm">
-            <div className="rounded-xl border border-white/[0.08] bg-[#101216] px-4 py-3">
-              <p className="text-xs text-[#666D79]">Email address</p>
-              <p className="mt-1 font-medium text-[#F5F6F8]">{userEmail}</p>
+            <div className="rounded-xl border border-white/[0.08] bg-[#0C0E11] px-4 py-3">
+              <p className="text-xs text-[#5C626E]">Email address</p>
+              <p className="mt-1 font-medium text-[#ECEEF2]">{userEmail}</p>
             </div>
-            <div className="rounded-xl border border-white/[0.08] bg-[#101216] px-4 py-3">
-              <p className="text-xs text-[#666D79]">Member since</p>
-              <p className="mt-1 font-medium text-[#F5F6F8]">{formatDate(createdAt)}</p>
+            <div className="rounded-xl border border-white/[0.08] bg-[#0C0E11] px-4 py-3">
+              <p className="text-xs text-[#5C626E]">Member since</p>
+              <p className="mt-1 font-medium text-[#ECEEF2]">{formatDate(createdAt)}</p>
             </div>
           </div>
 
           <div className="flex items-center justify-between border-t border-white/[0.07] pt-4">
-            <p className="text-xs text-[#666D79]">
+            <p className="text-xs text-[#5C626E]">
               Sign out from your active Proofly session on this device.
             </p>
             <Button

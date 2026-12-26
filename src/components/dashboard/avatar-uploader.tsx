@@ -148,7 +148,7 @@ export function AvatarUploader({
         type="button"
         onClick={() => !busy && inputRef.current?.click()}
         disabled={busy}
-        className="group relative h-20 w-20 shrink-0 overflow-hidden rounded-full border border-white/[0.12] bg-[#1B1F27] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C9CFF]/50 cursor-pointer disabled:cursor-not-allowed"
+        className="group relative h-20 w-20 shrink-0 overflow-hidden rounded-full border border-white/[0.12] bg-[#171A20] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9BB0D3]/50 cursor-pointer disabled:cursor-not-allowed"
         aria-label="Update profile picture"
       >
         {value ? (
@@ -161,7 +161,7 @@ export function AvatarUploader({
             unoptimized
           />
         ) : (
-          <span className="flex h-full w-full items-center justify-center text-lg font-semibold text-[#A9B9FF]">
+          <span className="flex h-full w-full items-center justify-center text-lg font-semibold text-[#C4D1E6]">
             {getInitials(displayName)}
           </span>
         )}
@@ -177,8 +177,8 @@ export function AvatarUploader({
       {/* Explicit actions */}
       <div className="space-y-2.5 flex-1">
         <div>
-          <p className="text-sm font-medium text-[#F5F6F8]">Profile picture</p>
-          <p className="mt-0.5 text-xs text-[#666D79]">
+          <p className="text-sm font-medium text-[#ECEEF2]">Profile picture</p>
+          <p className="mt-0.5 text-xs text-[#5C626E]">
             JPG, JPEG, PNG, or WebP up to 5 MB. Saved to Cloudinary and synced with Supabase automatically.
           </p>
         </div>
@@ -220,7 +220,7 @@ export function AvatarUploader({
         {uploading && (
           <div className="h-1 max-w-xs overflow-hidden rounded-full bg-white/[0.08]">
             <div
-              className="h-full bg-[#7C9CFF] transition-all duration-150"
+              className="h-full bg-[#9BB0D3] transition-all duration-150"
               style={{ width: `${progress}%` }}
             />
           </div>

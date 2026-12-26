@@ -244,22 +244,22 @@ export function TestimonialsManager({
         {items.map((item) => (
           <div
             key={item.id}
-            className="rounded-2xl border border-white/[0.09] bg-[#15181E] p-6"
+            className="rounded-xl border border-white/[0.09] bg-[#111317] p-6"
           >
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-semibold text-[#F5F6F8]">
+                  <span className="text-sm font-semibold text-[#ECEEF2]">
                     {item.client_name}
                   </span>
-                  <span className="text-xs text-[#9298A5]">
+                  <span className="text-xs text-[#8E95A2]">
                     {item.client_role}
                     {item.company ? ` · ${item.company}` : ""}
                   </span>
                 </div>
-                <p className="mt-1 text-xs text-[#666D79]">
+                <p className="mt-1 text-xs text-[#5C626E]">
                   Project:{" "}
-                  <span className="text-[#A9B9FF]">
+                  <span className="text-[#C4D1E6]">
                     {item.project?.title || "Case study"}
                   </span>{" "}
                   · Submitted {formatDate(item.created_at)}
@@ -278,12 +278,12 @@ export function TestimonialsManager({
               </Badge>
             </div>
 
-            <blockquote className="mt-4 rounded-xl border border-white/[0.07] bg-[#101216] p-4 text-sm leading-relaxed text-[#E4E7EE]">
+            <blockquote className="mt-4 rounded-xl border border-white/[0.07] bg-[#0C0E11] p-4 text-sm leading-relaxed text-[#E4E7EE]">
               “{item.feedback}”
             </blockquote>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs text-[#666D79]">
+              <div className="text-xs text-[#5C626E]">
                 {item.client_email ? (
                   <span>Private email: {item.client_email}</span>
                 ) : (
@@ -339,13 +339,13 @@ export function TestimonialsManager({
     <div className="space-y-8 animate-fade-up">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#666D79]">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#5C626E]">
             Client proof
           </p>
-          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#F5F6F8] sm:text-3xl">
+          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#ECEEF2] sm:text-3xl">
             Testimonials
           </h1>
-          <p className="mt-1 text-sm text-[#9298A5]">
+          <p className="mt-1 text-sm text-[#8E95A2]">
             Generate one-time request links for clients and approve feedback before it appears publicly.
           </p>
         </div>
@@ -367,10 +367,10 @@ export function TestimonialsManager({
 
       {/* One-time generated URL banner */}
       {generatedUrl && (
-        <div className="rounded-2xl border border-[#7C9CFF]/35 bg-[#7C9CFF]/[0.08] p-5 space-y-3">
+        <div className="rounded-xl border border-[#9BB0D3]/35 bg-[#9BB0D3]/[0.08] p-5 space-y-3">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold text-[#F5F6F8]">
+              <p className="text-sm font-semibold text-[#ECEEF2]">
                 Copy your one-time testimonial link now
               </p>
               <p className="mt-1 text-xs text-[#C4C9D4]">
@@ -380,7 +380,7 @@ export function TestimonialsManager({
             <button
               type="button"
               onClick={() => setGeneratedUrl(null)}
-              className="rounded-lg p-1 text-[#9298A5] hover:bg-white/[0.06] hover:text-[#F5F6F8] cursor-pointer"
+              className="rounded-lg p-1 text-[#8E95A2] hover:bg-white/[0.06] hover:text-[#ECEEF2] cursor-pointer"
               aria-label="Dismiss link banner"
             >
               <X className="h-4 w-4" />
@@ -457,10 +457,10 @@ export function TestimonialsManager({
               }
             />
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#15181E]">
+            <div className="overflow-hidden rounded-xl border border-white/[0.09] bg-[#111317]">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-white/[0.07] bg-[#101216] text-[11px] uppercase tracking-wider text-[#666D79]">
+                  <thead className="border-b border-white/[0.07] bg-[#0C0E11] text-[11px] uppercase tracking-wider text-[#5C626E]">
                     <tr>
                       <th className="px-5 py-3 font-medium">Client</th>
                       <th className="px-5 py-3 font-medium">Project</th>
@@ -488,9 +488,9 @@ export function TestimonialsManager({
                       return (
                         <tr key={req.id} className="hover:bg-white/[0.02]">
                           <td className="px-5 py-4">
-                            <p className="font-medium text-[#F5F6F8]">{req.client_name}</p>
+                            <p className="font-medium text-[#ECEEF2]">{req.client_name}</p>
                             {req.client_email && (
-                              <p className="text-xs text-[#666D79]">{req.client_email}</p>
+                              <p className="text-xs text-[#5C626E]">{req.client_email}</p>
                             )}
                           </td>
                           <td className="px-5 py-4 text-xs text-[#C4C9D4]">
@@ -499,7 +499,7 @@ export function TestimonialsManager({
                           <td className="px-5 py-4">
                             <Badge variant={badgeVariant}>{statusLabel}</Badge>
                           </td>
-                          <td className="px-5 py-4 font-mono text-xs text-[#9298A5]">
+                          <td className="px-5 py-4 font-mono text-xs text-[#8E95A2]">
                             {formatDate(req.expires_at)}
                           </td>
                           <td className="px-5 py-4 text-right">
@@ -554,11 +554,11 @@ export function TestimonialsManager({
                 id="reqProject"
                 value={selectedProjectId}
                 onChange={(e) => setSelectedProjectId(e.target.value)}
-                className="flex h-10 w-full rounded-xl border border-white/[0.1] bg-[#101216] px-3.5 text-sm text-[#F5F6F8] focus-visible:outline-none focus-visible:border-[#7C9CFF]/60"
+                className="flex h-10 w-full rounded-xl border border-white/[0.1] bg-[#0C0E11] px-3.5 text-sm text-[#ECEEF2] focus-visible:outline-none focus-visible:border-[#9BB0D3]/60"
                 required
               >
                 {projects.map((p) => (
-                  <option key={p.id} value={p.id} className="bg-[#101216]">
+                  <option key={p.id} value={p.id} className="bg-[#0C0E11]">
                     {p.title}
                   </option>
                 ))}
@@ -593,12 +593,12 @@ export function TestimonialsManager({
                 id="reqExpiry"
                 value={expiresInDays}
                 onChange={(e) => setExpiresInDays(Number(e.target.value))}
-                className="flex h-10 w-full rounded-xl border border-white/[0.1] bg-[#101216] px-3.5 text-sm text-[#F5F6F8] focus-visible:outline-none focus-visible:border-[#7C9CFF]/60"
+                className="flex h-10 w-full rounded-xl border border-white/[0.1] bg-[#0C0E11] px-3.5 text-sm text-[#ECEEF2] focus-visible:outline-none focus-visible:border-[#9BB0D3]/60"
               >
-                <option value={7} className="bg-[#101216]">7 days</option>
-                <option value={14} className="bg-[#101216]">14 days</option>
-                <option value={30} className="bg-[#101216]">30 days</option>
-                <option value={60} className="bg-[#101216]">60 days</option>
+                <option value={7} className="bg-[#0C0E11]">7 days</option>
+                <option value={14} className="bg-[#0C0E11]">14 days</option>
+                <option value={30} className="bg-[#0C0E11]">30 days</option>
+                <option value={60} className="bg-[#0C0E11]">60 days</option>
               </select>
             </div>
 

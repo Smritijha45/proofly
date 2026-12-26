@@ -124,7 +124,7 @@ export function SingleImageUploader({
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#15181E] text-[#F5F6F8] hover:bg-[#1B1F27] cursor-pointer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#111317] text-[#ECEEF2] hover:bg-[#171A20] cursor-pointer"
               aria-label="Replace image"
             >
               <UploadCloud className="h-4 w-4" />
@@ -145,23 +145,23 @@ export function SingleImageUploader({
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
           className={cn(
-            "flex flex-col items-center justify-center gap-2 border border-dashed border-white/[0.14] bg-[#101216] text-center transition-colors hover:border-[#7C9CFF]/45 hover:bg-[#15181E] cursor-pointer disabled:cursor-not-allowed",
+            "flex flex-col items-center justify-center gap-2 border border-dashed border-white/[0.14] bg-[#0C0E11] text-center transition-colors hover:border-[#9BB0D3]/45 hover:bg-[#111317] cursor-pointer disabled:cursor-not-allowed",
             circular
               ? "h-24 w-24 rounded-full"
               : "w-full rounded-xl px-4 py-8"
           )}
         >
           {uploading ? (
-            <Loader2 className="h-5 w-5 animate-spin text-[#7C9CFF]" />
+            <Loader2 className="h-5 w-5 animate-spin text-[#9BB0D3]" />
           ) : (
-            <ImagePlus className="h-5 w-5 text-[#9298A5]" />
+            <ImagePlus className="h-5 w-5 text-[#8E95A2]" />
           )}
           {!circular && (
             <>
               <span className="text-xs font-medium text-[#E4E7EE]">
                 {uploading ? `Uploading... ${progress}%` : label}
               </span>
-              <span className="text-[11px] text-[#666D79]">{hint}</span>
+              <span className="text-[11px] text-[#5C626E]">{hint}</span>
             </>
           )}
         </button>
@@ -170,7 +170,7 @@ export function SingleImageUploader({
       {uploading && (
         <div className="h-1 w-full overflow-hidden rounded-full bg-white/[0.08]">
           <div
-            className="h-full bg-[#7C9CFF] transition-all duration-150"
+            className="h-full bg-[#9BB0D3] transition-all duration-150"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -304,16 +304,16 @@ export function MultiScreenshotUploader({
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
-          className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-dashed border-white/[0.14] bg-[#101216] px-4 py-5 text-xs font-medium text-[#C4C9D4] transition-colors hover:border-[#7C9CFF]/45 hover:bg-[#15181E] cursor-pointer disabled:cursor-not-allowed"
+          className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-dashed border-white/[0.14] bg-[#0C0E11] px-4 py-5 text-xs font-medium text-[#C4C9D4] transition-colors hover:border-[#9BB0D3]/45 hover:bg-[#111317] cursor-pointer disabled:cursor-not-allowed"
         >
           {uploading ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin text-[#7C9CFF]" />
+              <Loader2 className="h-4 w-4 animate-spin text-[#9BB0D3]" />
               Uploading screenshots... {progress}%
             </>
           ) : (
             <>
-              <UploadCloud className="h-4 w-4 text-[#9298A5]" />
+              <UploadCloud className="h-4 w-4 text-[#8E95A2]" />
               Add screenshots ({value.length}/{maxItems})
             </>
           )}
@@ -323,7 +323,7 @@ export function MultiScreenshotUploader({
       {uploading && (
         <div className="h-1 w-full overflow-hidden rounded-full bg-white/[0.08]">
           <div
-            className="h-full bg-[#7C9CFF] transition-all duration-150"
+            className="h-full bg-[#9BB0D3] transition-all duration-150"
             style={{ width: `${progress}%` }}
           />
         </div>

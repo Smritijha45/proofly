@@ -69,15 +69,15 @@ export function ClientTestimonialForm({
 
   if (submitted) {
     return (
-      <div className="space-y-4 rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.07] p-7 text-center">
+      <div className="space-y-4 rounded-xl border border-emerald-400/25 bg-emerald-400/[0.07] p-7 text-center">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-400/15 text-emerald-300">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h2 className="text-xl font-semibold text-[#F5F6F8]">
+        <h2 className="text-xl font-semibold text-[#ECEEF2]">
           Thank you for sharing your feedback
         </h2>
         <p className="mx-auto max-w-md text-sm leading-relaxed text-[#C4C9D4]">
-          Your testimonial for <span className="font-medium text-[#F5F6F8]">{projectTitle}</span> has been sent to {ownerName} for review. This one-time link is now closed.
+          Your testimonial for <span className="font-medium text-[#ECEEF2]">{projectTitle}</span> has been sent to {ownerName} for review. This one-time link is now closed.
         </p>
       </div>
     );
@@ -143,7 +143,7 @@ export function ClientTestimonialForm({
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <Label htmlFor="feedback">Project feedback</Label>
-          <span className="font-mono text-[11px] text-[#666D79]">
+          <span className="font-mono text-[11px] text-[#5C626E]">
             {feedback.length}/2500
           </span>
         </div>
@@ -157,8 +157,8 @@ export function ClientTestimonialForm({
         />
       </div>
 
-      <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-[#0B0D11] p-3.5 text-xs text-[#9298A5]">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#7C9CFF]" />
+      <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-[#0B0D11] p-3.5 text-xs text-[#8E95A2]">
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#9BB0D3]" />
         <span>
           Your email is never displayed publicly. Only approved name, role, company, and feedback appear on {ownerName}&apos;s public case study.
         </span>

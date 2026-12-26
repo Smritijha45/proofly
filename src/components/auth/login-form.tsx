@@ -108,7 +108,7 @@ export function LoginForm({ configured }: { configured: boolean }) {
           <Label htmlFor="password">Password</Label>
           <Link
             href="/forgot-password"
-            className="text-xs text-[#A9B9FF] hover:underline"
+            className="text-xs text-[#C4D1E6] hover:underline"
           >
             Forgot password?
           </Link>

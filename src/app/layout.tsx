@@ -32,11 +32,11 @@ export const metadata: Metadata = {
     template: "%s · Proofly",
   },
   description:
-    "Turn your projects into structured engineering case studies, collect real client testimonials through secure links, and publish a credible proof-of-work profile.",
+    "Turn finished projects into structured case studies, collect client-approved testimonials, and publish a clear proof-of-work page.",
   openGraph: {
     title: "Proofly — Show the work. Not just the words.",
     description:
-      "The proof-of-work platform for software developers, freelancers, and independent professionals.",
+      "Structured project case studies and client-backed proof of work for developers and freelancers.",
     type: "website",
     siteName: "Proofly",
   },
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08090B",
+  themeColor: "#07080A",
   colorScheme: "dark",
 };
 
@@ -61,19 +61,24 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="min-h-screen bg-[#08090B] font-sans text-[#F5F6F8] antialiased">
+      <body className="min-h-screen bg-[#07080A] font-sans text-[#ECEEF2] antialiased">
         {children}
         <Toaster
           theme="dark"
           position="bottom-right"
           toastOptions={{
             style: {
-              background: "#15181E",
-              border: "1px solid rgba(255,255,255,0.12)",
-              color: "#F5F6F8",
-              borderRadius: "14px",
+              background: "rgba(18, 20, 26, 0.88)",
+              backdropFilter: "blur(12px)",
+              WebkitBackdropFilter: "blur(12px)",
+              border: "1px solid rgba(255,255,255,0.1)",
+              color: "#ECEEF2",
+              borderRadius: "10px",
+              fontSize: "13px",
+              boxShadow: "0 18px 40px -20px rgba(0,0,0,0.85)",
             },
           }}
         />

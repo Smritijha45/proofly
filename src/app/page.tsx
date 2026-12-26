@@ -1,183 +1,161 @@
 import Link from "next/link";
 import Image from "next/image";
-import {
-  ArrowRight,
-  Check,
-  FileText,
-  Globe,
-  Image as ImageIcon,
-  Layers,
-  MessageSquareQuote,
-  Share2,
-  X,
-} from "lucide-react";
+import { ArrowRight, Check, Minus } from "lucide-react";
 import { MarketingNavbar } from "@/components/landing/navbar";
 import { ProductPreview } from "@/components/landing/product-preview";
 import { FaqSection } from "@/components/landing/faq-section";
 import { ProoflyLogo } from "@/components/shared/logo";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { SAMPLE_CASE_STUDIES } from "@/lib/sample-cases";
 
-const FEATURES = [
+const CAPABILITIES = [
   {
-    icon: FileText,
+    index: "01",
     title: "Structured case studies",
     description:
-      "Frame every build around the real problem, architectural solution, implementation details, and concrete outcomes.",
+      "Frame every shipped project around the real problem, architectural approach, implementation trade-offs, and outcomes.",
   },
   {
-    icon: MessageSquareQuote,
-    title: "Client-backed testimonials",
+    index: "02",
+    title: "Client-approved testimonials",
     description:
-      "Send a one-time hashed link to clients—no login required—then review, approve, or reject before anything goes live.",
+      "Send a one-time hashed link to stakeholders with no signup required. Review every submission before it appears publicly.",
   },
   {
-    icon: Globe,
-    title: "Editorial public profile",
+    index: "03",
+    title: "One clean public URL",
     description:
-      "Unify your bio, core stack, published case studies, and approved feedback under one fast, SEO-ready URL.",
+      "Bring your bio, core stack, published write-ups, and approved quotes together under proofly.app/p/username.",
   },
   {
-    icon: Share2,
-    title: "Shareable project pages",
+    index: "04",
+    title: "Direct project links",
     description:
-      "Send hiring managers or prospective clients directly to the exact case study that proves you have solved their problem.",
+      "Share an individual case study inside proposals, emails, or applications instead of sending a generic portfolio root.",
   },
   {
-    icon: ImageIcon,
-    title: "High-resolution screenshots",
+    index: "05",
+    title: "Screenshots & cover media",
     description:
-      "Upload cover visuals and product galleries backed by secure owner-scoped storage.",
+      "Attach product captures and architecture diagrams directly beside the technical context they illustrate.",
   },
   {
-    icon: Layers,
-    title: "Skills & stack clarity",
+    index: "06",
+    title: "Stack tied to real work",
     description:
-      "Connect technologies to the real projects where you shipped them instead of listing disconnected keyword badges.",
+      "Show where you actually used each technology in production rather than listing isolated keyword badges.",
   },
 ];
 
-const STEPS = [
+const WORKFLOW = [
   {
-    number: "01",
-    title: "Create a project",
-    description: "Add the title, summary, category, live URL, repository link, and technologies used.",
+    step: "1",
+    title: "Add a project",
+    description: "Start a draft with the title, category, live link, repository, and stack.",
   },
   {
-    number: "02",
-    title: "Build the case study",
-    description: "Document the problem you solved, the approach you chose, key outcomes, and product screenshots.",
+    step: "2",
+    title: "Document the work",
+    description: "Outline the problem, solution, implementation notes, outcomes, and screenshots.",
   },
   {
-    number: "03",
-    title: "Request client feedback",
-    description: "Generate a secure, expiring testimonial link and share it with the stakeholder you built for.",
+    step: "3",
+    title: "Collect feedback",
+    description: "Generate a private expiring link so your client can submit a quote directly.",
   },
   {
-    number: "04",
+    step: "4",
     title: "Publish and share",
-    description: "Approve feedback, toggle the project live, and share your Proofly URL anywhere credibility matters.",
+    description: "Approve feedback, flip the project live, and share your Proofly URL.",
   },
 ];
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F5F6F8]">
+    <div className="min-h-screen bg-[#07080A] text-[#ECEEF2]">
       <MarketingNavbar />
 
       <main>
         {/* HERO */}
-        <section className="relative overflow-hidden pb-24 pt-20 sm:pt-28 lg:pb-32">
-          <div className="pointer-events-none absolute inset-0 hero-glow" />
-          <div className="pointer-events-none absolute inset-0 grid-pattern opacity-80" />
+        <section className="relative pb-20 pt-16 sm:pt-24 lg:pb-24">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] hero-surface-wash" />
 
-          <div className="relative mx-auto max-w-6xl px-6 text-center">
-            <Badge variant="accent" className="mb-6 px-3.5 py-1 text-xs">
-              Built for developers, freelancers & independent builders
-            </Badge>
+          <div className="relative mx-auto max-w-5xl px-5 sm:px-6">
+            <div className="mx-auto max-w-2xl text-center">
+              <h1 className="text-[34px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#ECEEF2] sm:text-[46px] lg:text-[52px]">
+                Show the work.{" "}
+                <span className="font-serif font-normal italic text-[#C4CCD8]">
+                  Not just the words.
+                </span>
+              </h1>
 
-            <h1 className="mx-auto max-w-4xl text-4xl font-semibold tracking-[-0.035em] text-[#F5F6F8] sm:text-6xl lg:text-[68px] lg:leading-[1.06]">
-              Show the work.
-              <br />
-              <span className="font-serif font-normal italic text-[#A9B9FF]">
-                Not just the words.
-              </span>
-            </h1>
+              <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-[#8E95A2] sm:text-base">
+                Proofly helps developers and freelancers turn completed projects into clear case studies backed by client-approved testimonials.
+              </p>
 
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#9298A5] sm:text-lg">
-              Turn your projects into beautiful case studies, collect real client testimonials and build professional credibility through proof of work.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-              <Button asChild size="xl" variant="default">
-                <Link href="/signup">
-                  Create your Proofly
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild size="xl" variant="secondary">
-                <Link href="#examples">Explore examples</Link>
-              </Button>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <Button asChild size="lg">
+                  <Link href="/signup">
+                    Create your Proofly
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="secondary">
+                  <Link href="#examples">See examples</Link>
+                </Button>
+              </div>
             </div>
 
             <ProductPreview />
           </div>
         </section>
 
-        {/* PROBLEM */}
-        <section className="border-t border-white/[0.07] py-24 sm:py-28">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7C9CFF]">
-                Why Proofly exists
+        {/* PROBLEM / APPROACH */}
+        <section className="border-t border-white/[0.07] py-20 sm:py-24">
+          <div className="mx-auto max-w-5xl px-5 sm:px-6">
+            <div className="max-w-xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8E95A2]">
+                Why it matters
               </p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[#F5F6F8] sm:text-4xl">
-                Resumes summarize claims. Clients want to inspect how you think.
+              <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-[#ECEEF2] sm:text-3xl">
+                Resumes summarize claims. Serious teams look for context.
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#9298A5]">
-                Traditional profiles scatter your credibility across PDF bullets, raw repositories, and buried chat praise. When someone evaluates you for serious work, none of it tells the complete story.
-              </p>
             </div>
 
-            <div className="mt-12 grid gap-6 md:grid-cols-2">
-              <div className="rounded-2xl border border-white/[0.08] bg-[#101216] p-8">
-                <p className="font-mono text-xs uppercase tracking-wider text-[#666D79]">
-                  Ordinary portfolio & resume
+            <div className="mt-10 grid gap-10 border-t border-white/[0.07] pt-8 md:grid-cols-2 md:gap-12">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wider text-[#5C626E]">
+                  Typical resume or portfolio
                 </p>
-                <ul className="mt-6 space-y-4 text-sm text-[#9298A5]">
+                <ul className="mt-5 space-y-3.5 text-sm text-[#8E95A2]">
                   {[
-                    "Two-line bullet points stripped of architectural context",
-                    "Screenshots with no explanation of constraints or trade-offs",
-                    "Testimonials pasted as unverified text screenshots",
-                    "Fragmented links that force reviewers to piece together your work",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.03] text-[#666D79]">
-                        <X className="h-3 w-3" />
-                      </span>
-                      <span>{item}</span>
+                    "Short bullet points stripped of constraints or trade-offs",
+                    "Screenshots with no explanation of how the system works",
+                    "Client praise pasted as unverified chat captures",
+                    "Scattered links across repos, docs, and old decks",
+                  ].map((line) => (
+                    <li key={line} className="flex items-start gap-3">
+                      <Minus className="mt-0.5 h-4 w-4 shrink-0 text-[#5C626E]" />
+                      <span>{line}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-[#7C9CFF]/25 bg-gradient-to-b from-[#161B26] to-[#101216] p-8">
-                <p className="font-mono text-xs uppercase tracking-wider text-[#A9B9FF]">
-                  Proofly proof-of-work
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wider text-[#C4D1E6]">
+                  With Proofly
                 </p>
-                <ul className="mt-6 space-y-4 text-sm text-[#E4E7EE]">
+                <ul className="mt-5 space-y-3.5 text-sm text-[#DCE0E7]">
                   {[
-                    "Editorial case studies detailing problem, solution, and implementation",
-                    "Visual galleries anchored directly inside each project narrative",
-                    "Client feedback collected through private, expiring one-time links",
-                    "One calm, shareable URL built to earn trust in minutes",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#7C9CFF]/30 bg-[#7C9CFF]/15 text-[#A9B9FF]">
-                        <Check className="h-3 w-3" />
-                      </span>
-                      <span>{item}</span>
+                    "Clear write-ups covering problem, solution, and implementation",
+                    "Visual captures anchored directly inside each narrative",
+                    "Testimonials gathered via private, single-use request links",
+                    "One calm, shareable URL built to complement GitHub and LinkedIn",
+                  ].map((line) => (
+                    <li key={line} className="flex items-start gap-3">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#9BB0D3]" />
+                      <span>{line}</span>
                     </li>
                   ))}
                 </ul>
@@ -186,32 +164,34 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* FEATURES */}
-        <section id="features" className="border-t border-white/[0.07] py-24 sm:py-28">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7C9CFF]">
+        {/* PRODUCT CAPABILITIES */}
+        <section id="product" className="border-t border-white/[0.07] py-20 sm:py-24">
+          <div className="mx-auto max-w-5xl px-5 sm:px-6">
+            <div className="max-w-xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8E95A2]">
                 Product
               </p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[#F5F6F8] sm:text-4xl">
-                Everything needed to turn shipped work into lasting credibility.
+              <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-[#ECEEF2] sm:text-3xl">
+                Built around the work itself.
               </h2>
             </div>
 
-            <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-3">
-              {FEATURES.map(({ icon: Icon, title, description }) => (
+            <div className="mt-10 grid gap-x-12 gap-y-0 border-t border-white/[0.07] sm:grid-cols-2">
+              {CAPABILITIES.map((item) => (
                 <div
-                  key={title}
-                  className="bg-[#0E1014] p-8 transition-colors duration-200 hover:bg-[#13161C]"
+                  key={item.index}
+                  className="border-b border-white/[0.07] py-6 transition-colors"
                 >
-                  <div className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.1] bg-[#15181E] text-[#A9B9FF]">
-                    <Icon className="h-4.5 w-4.5" />
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-[11px] text-[#5C626E]">
+                      {item.index}
+                    </span>
+                    <h3 className="text-[15px] font-medium text-[#ECEEF2]">
+                      {item.title}
+                    </h3>
                   </div>
-                  <h3 className="text-base font-semibold tracking-tight text-[#F5F6F8]">
-                    {title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#9298A5]">
-                    {description}
+                  <p className="mt-2 pl-7 text-sm leading-relaxed text-[#8E95A2]">
+                    {item.description}
                   </p>
                 </div>
               ))}
@@ -220,29 +200,28 @@ export default function LandingPage() {
         </section>
 
         {/* HOW IT WORKS */}
-        <section id="how-it-works" className="border-t border-white/[0.07] py-24 sm:py-28">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7C9CFF]">
+        <section id="how-it-works" className="border-t border-white/[0.07] py-20 sm:py-24">
+          <div className="mx-auto max-w-5xl px-5 sm:px-6">
+            <div className="max-w-xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8E95A2]">
                 How it works
               </p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[#F5F6F8] sm:text-4xl">
-                From finished project to shareable proof in four calm steps.
+              <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-[#ECEEF2] sm:text-3xl">
+                From finished build to shareable proof.
               </h2>
             </div>
 
-            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map((step) => (
-                <div
-                  key={step.number}
-                  className="rounded-2xl border border-white/[0.08] bg-[#101216] p-6"
-                >
-                  <span className="font-mono text-xs text-[#7C9CFF]">{step.number}</span>
-                  <h3 className="mt-4 text-base font-semibold text-[#F5F6F8]">
-                    {step.title}
+            <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {WORKFLOW.map((item) => (
+                <div key={item.step} className="border-t border-white/[0.12] pt-4">
+                  <span className="font-mono text-[11px] text-[#9BB0D3]">
+                    Step {item.step}
+                  </span>
+                  <h3 className="mt-2.5 text-[15px] font-medium text-[#ECEEF2]">
+                    {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#9298A5]">
-                    {step.description}
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#8E95A2]">
+                    {item.description}
                   </p>
                 </div>
               ))}
@@ -251,55 +230,51 @@ export default function LandingPage() {
         </section>
 
         {/* EXAMPLES */}
-        <section id="examples" className="border-t border-white/[0.07] py-24 sm:py-28">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div className="max-w-2xl">
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7C9CFF]">
-                  Example showcase
+        <section id="examples" className="border-t border-white/[0.07] py-20 sm:py-24">
+          <div className="mx-auto max-w-5xl px-5 sm:px-6">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div className="max-w-xl">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8E95A2]">
+                  Examples
                 </p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[#F5F6F8] sm:text-4xl">
-                  See how structured case studies read on Proofly.
+                <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-[#ECEEF2] sm:text-3xl">
+                  Sample case study layouts.
                 </h2>
               </div>
-              <span className="text-xs text-[#666D79]">
-                Illustrative sample previews
+              <span className="text-xs text-[#5C626E]">
+                Illustrative previews
               </span>
             </div>
 
-            <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
               {SAMPLE_CASE_STUDIES.map((study) => (
                 <Link
                   key={study.slug}
                   href={`/examples/${study.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101216] transition-all duration-200 hover:-translate-y-0.5 hover:border-white/[0.18] hover:bg-[#15181E]"
+                  className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#111317] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#14171D]"
                 >
-                  <div className="relative overflow-hidden border-b border-white/[0.07] bg-[#08090B]">
+                  <div className="overflow-hidden border-b border-white/[0.07] bg-[#07080A]">
                     <Image
                       src={study.coverImage}
                       alt={study.title}
                       width={960}
                       height={540}
-                      className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                   </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-[#A9B9FF]">
-                        {study.category}
-                      </span>
-                      <span className="rounded-full border border-white/[0.09] px-2 py-0.5 text-[10px] text-[#666D79]">
-                        Sample
-                      </span>
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+                      <span className="text-[#8E95A2]">{study.category}</span>
+                      <span className="text-[#5C626E]">Sample</span>
                     </div>
-                    <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight text-[#F5F6F8]">
+                    <h3 className="mt-2.5 text-[15px] font-semibold leading-snug tracking-tight text-[#ECEEF2]">
                       {study.title}
                     </h3>
-                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#9298A5]">
+                    <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-[#8E95A2]">
                       {study.description}
                     </p>
-                    <div className="mt-auto pt-5 flex items-center justify-between text-xs font-medium text-[#C4C9D4]">
-                      <span>Read sample write-up</span>
+                    <div className="mt-auto flex items-center gap-1.5 pt-4 text-xs font-medium text-[#C8CDD6] group-hover:text-[#ECEEF2]">
+                      Read sample
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </div>
                   </div>
@@ -309,164 +284,63 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* PRICING */}
-        <section id="pricing" className="border-t border-white/[0.07] py-24 sm:py-28">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7C9CFF]">
-                Pricing
-              </p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[#F5F6F8] sm:text-4xl">
-                Simple plans designed to grow with your body of work.
-              </h2>
-              <p className="mt-3 text-sm text-[#9298A5]">
-                Start free today. Online billing for Pro is prepared for Razorpay integration and is not yet active.
-              </p>
-            </div>
-
-            <div className="mx-auto mt-14 grid max-w-4xl gap-6 md:grid-cols-2">
-              {/* Free */}
-              <div className="flex flex-col rounded-2xl border border-white/[0.09] bg-[#101216] p-8">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-semibold text-[#F5F6F8]">Free</h3>
-                  <Badge>Available now</Badge>
-                </div>
-                <div className="mt-5 flex items-baseline gap-1.5">
-                  <span className="text-4xl font-semibold tracking-tight text-[#F5F6F8]">
-                    $0
-                  </span>
-                  <span className="text-sm text-[#666D79]">/ month</span>
-                </div>
-                <p className="mt-2 text-sm text-[#9298A5]">
-                  Everything required to publish your first proof-of-work profile.
-                </p>
-
-                <ul className="mt-8 space-y-3.5 text-sm text-[#C4C9D4]">
-                  {[
-                    "One public profile (/p/username)",
-                    "Up to 3 project case studies",
-                    "Basic minimal profile template",
-                    "Secure testimonial request links",
-                    "Proofly footer attribution",
-                  ].map((feat) => (
-                    <li key={feat} className="flex items-center gap-3">
-                      <Check className="h-4 w-4 shrink-0 text-[#7C9CFF]" />
-                      {feat}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-auto pt-8">
-                  <Button asChild variant="secondary" size="lg" className="w-full">
-                    <Link href="/signup">Start free</Link>
-                  </Button>
-                </div>
-              </div>
-
-              {/* Pro */}
-              <div className="relative flex flex-col rounded-2xl border border-[#7C9CFF]/30 bg-gradient-to-b from-[#171C28] to-[#101216] p-8">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-semibold text-[#F5F6F8]">Pro</h3>
-                  <Badge variant="accent">Billing coming soon</Badge>
-                </div>
-                <div className="mt-5 flex items-baseline gap-1.5">
-                  <span className="text-4xl font-semibold tracking-tight text-[#F5F6F8]">
-                    $12
-                  </span>
-                  <span className="text-sm text-[#666D79]">/ month (planned)</span>
-                </div>
-                <p className="mt-2 text-sm text-[#9298A5]">
-                  For active freelancers and consultants winning higher-trust work.
-                </p>
-
-                <ul className="mt-8 space-y-3.5 text-sm text-[#E4E7EE]">
-                  {[
-                    "Unlimited project case studies",
-                    "Editorial & showcase profile templates",
-                    "Unlimited testimonial requests",
-                    "Advanced profile customization",
-                    "Profile & project view analytics",
-                    "Remove Proofly branding",
-                  ].map((feat) => (
-                    <li key={feat} className="flex items-center gap-3">
-                      <Check className="h-4 w-4 shrink-0 text-[#A9B9FF]" />
-                      {feat}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-auto pt-8">
-                  <Button asChild variant="accent" size="lg" className="w-full">
-                    <Link href="/signup?plan=pro">Join free until launch</Link>
-                  </Button>
-                  <p className="mt-2.5 text-center text-[11px] text-[#666D79]">
-                    No card required · Payment processing is not enabled yet
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* FAQ */}
-        <section className="border-t border-white/[0.07] py-24 sm:py-28">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="mx-auto mb-12 max-w-2xl text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7C9CFF]">
-                FAQ
-              </p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[#F5F6F8] sm:text-4xl">
-                Questions, answered clearly.
-              </h2>
+        <section className="border-t border-white/[0.07] py-20 sm:py-24">
+          <div className="mx-auto max-w-5xl px-5 sm:px-6">
+            <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8E95A2]">
+                  FAQ
+                </p>
+                <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-[#ECEEF2] sm:text-3xl">
+                  Common questions.
+                </h2>
+              </div>
+              <FaqSection />
             </div>
-
-            <FaqSection />
           </div>
         </section>
 
-        {/* FINAL CTA */}
-        <section className="border-t border-white/[0.07] py-24">
-          <div className="mx-auto max-w-4xl px-6 text-center">
-            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-[#F5F6F8] sm:text-5xl">
-              Your best work deserves better than a PDF line item.
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base text-[#9298A5]">
-              Create your Proofly workspace, document the systems you have built, and let real client feedback speak beside them.
-            </p>
-            <div className="mt-8 flex justify-center">
-              <Button asChild size="xl" variant="default">
-                <Link href="/signup">
-                  Create your Proofly
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
+        {/* CLOSING CTA */}
+        <section className="border-t border-white/[0.07] py-20">
+          <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-6">
+            <div className="max-w-lg">
+              <h2 className="text-2xl font-semibold tracking-[-0.025em] text-[#ECEEF2]">
+                Document the work you already shipped.
+              </h2>
+              <p className="mt-2 text-sm text-[#8E95A2]">
+                Create your Proofly workspace, publish structured case studies, and attach real client feedback.
+              </p>
             </div>
+            <Button asChild size="lg" className="shrink-0">
+              <Link href="/signup">
+                Create your Proofly
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </Button>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-white/[0.07] bg-[#08090B] py-12">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
+      <footer className="border-t border-white/[0.07] bg-[#07080A] py-10">
+        <div className="mx-auto flex max-w-5xl flex-col gap-5 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex items-center gap-3">
             <ProoflyLogo size="sm" />
-            <p className="mt-2 text-xs text-[#666D79]">
+            <span className="text-xs text-[#5C626E]">
               Show the work. Not just the words.
-            </p>
+            </span>
           </div>
-          <div className="flex flex-wrap items-center gap-6 text-xs text-[#9298A5]">
-            <Link href="/#features" className="hover:text-[#F5F6F8]">
+          <div className="flex flex-wrap items-center gap-5 text-xs text-[#8E95A2]">
+            <Link href="/#product" className="transition-colors hover:text-[#ECEEF2]">
               Product
             </Link>
-            <Link href="/#how-it-works" className="hover:text-[#F5F6F8]">
+            <Link href="/#how-it-works" className="transition-colors hover:text-[#ECEEF2]">
               How it works
             </Link>
-            <Link href="/#examples" className="hover:text-[#F5F6F8]">
+            <Link href="/#examples" className="transition-colors hover:text-[#ECEEF2]">
               Examples
             </Link>
-            <Link href="/#pricing" className="hover:text-[#F5F6F8]">
-              Pricing
-            </Link>
-            <Link href="/login" className="hover:text-[#F5F6F8]">
+            <Link href="/login" className="transition-colors hover:text-[#ECEEF2]">
               Login
             </Link>
           </div>

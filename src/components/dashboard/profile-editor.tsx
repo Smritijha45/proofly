@@ -172,13 +172,13 @@ export function ProfileEditor({
     <form onSubmit={handleSave} className="space-y-8 animate-fade-up" noValidate>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#666D79]">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#5C626E]">
             Public showcase
           </p>
-          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#F5F6F8] sm:text-3xl">
+          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#ECEEF2] sm:text-3xl">
             Public Profile
           </h1>
-          <p className="mt-1 text-sm text-[#9298A5]">
+          <p className="mt-1 text-sm text-[#8E95A2]">
             Shape how visitors experience your credibility on one shareable URL.
           </p>
         </div>
@@ -372,13 +372,13 @@ export function ProfileEditor({
                   {skills.map((skill) => (
                     <span
                       key={skill}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#101216] px-2.5 py-1 font-mono text-xs text-[#D6DAE2]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#0C0E11] px-2.5 py-1 font-mono text-xs text-[#D6DAE2]"
                     >
                       {skill}
                       <button
                         type="button"
                         onClick={() => setSkills(skills.filter((s) => s !== skill))}
-                        className="text-[#666D79] hover:text-[#F5F6F8] cursor-pointer"
+                        className="text-[#5C626E] hover:text-[#ECEEF2] cursor-pointer"
                         aria-label={`Remove ${skill}`}
                       >
                         <X className="h-3 w-3" />
@@ -411,12 +411,12 @@ export function ProfileEditor({
                     onClick={() => !locked && setTemplate(tpl.id)}
                     className={`w-full rounded-xl border p-4 text-left transition-colors ${
                       active
-                        ? "border-[#7C9CFF]/45 bg-[#7C9CFF]/[0.08]"
-                        : "border-white/[0.08] bg-[#101216] hover:border-white/[0.15]"
+                        ? "border-[#9BB0D3]/45 bg-[#9BB0D3]/[0.08]"
+                        : "border-white/[0.08] bg-[#0C0E11] hover:border-white/[0.15]"
                     } ${locked ? "opacity-65 cursor-not-allowed" : "cursor-pointer"}`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-medium text-[#F5F6F8]">
+                      <span className="text-sm font-medium text-[#ECEEF2]">
                         {tpl.name}
                       </span>
                       {tpl.pro && !isPro ? (
@@ -425,7 +425,7 @@ export function ProfileEditor({
                         <Badge variant="success">Active</Badge>
                       ) : null}
                     </div>
-                    <p className="mt-1 text-xs text-[#9298A5]">{tpl.desc}</p>
+                    <p className="mt-1 text-xs text-[#8E95A2]">{tpl.desc}</p>
                   </button>
                 );
               })}
@@ -437,12 +437,12 @@ export function ProfileEditor({
               <CardTitle>Branding</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#101216] px-4 py-3">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0C0E11] px-4 py-3">
                 <div>
-                  <p className="text-sm font-medium text-[#F5F6F8]">
+                  <p className="text-sm font-medium text-[#ECEEF2]">
                     Hide Proofly attribution
                   </p>
-                  <p className="text-xs text-[#666D79]">
+                  <p className="text-xs text-[#5C626E]">
                     {isPro ? "Remove footer badge" : "Planned for Pro tier"}
                   </p>
                 </div>
