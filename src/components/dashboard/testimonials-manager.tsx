@@ -554,7 +554,7 @@ export function TestimonialsManager({
                 id="reqProject"
                 value={selectedProjectId}
                 onChange={(e) => setSelectedProjectId(e.target.value)}
-                className="flex h-10 w-full rounded-xl border border-white/[0.1] bg-[#0C0E11] px-3.5 text-sm text-[#ECEEF2] focus-visible:outline-none focus-visible:border-[#9BB0D3]/60"
+                className="flex h-9.5 w-full rounded-lg border border-white/[0.09] bg-[#0C0E11] px-3 text-sm text-[#ECEEF2] transition-colors focus-visible:outline-none focus-visible:border-white/[0.26] focus-visible:ring-2 focus-visible:ring-[#9BB0D3]/18"
                 required
               >
                 {projects.map((p) => (
@@ -593,7 +593,7 @@ export function TestimonialsManager({
                 id="reqExpiry"
                 value={expiresInDays}
                 onChange={(e) => setExpiresInDays(Number(e.target.value))}
-                className="flex h-10 w-full rounded-xl border border-white/[0.1] bg-[#0C0E11] px-3.5 text-sm text-[#ECEEF2] focus-visible:outline-none focus-visible:border-[#9BB0D3]/60"
+                className="flex h-9.5 w-full rounded-lg border border-white/[0.09] bg-[#0C0E11] px-3 text-sm text-[#ECEEF2] transition-colors focus-visible:outline-none focus-visible:border-white/[0.26] focus-visible:ring-2 focus-visible:ring-[#9BB0D3]/18"
               >
                 <option value={7} className="bg-[#0C0E11]">7 days</option>
                 <option value={14} className="bg-[#0C0E11]">14 days</option>
