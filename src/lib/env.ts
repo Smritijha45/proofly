@@ -1,0 +1,46 @@
+export function isSupabaseConfigured(): boolean {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  return Boolean(
+    url &&
+      key &&
+      url.startsWith("https://") &&
+      !url.includes("your-project-ref") &&
+      !key.includes("your-supabase-anon-key")
+  );
+}
+
+export function isAdminSupabaseConfigured(): boolean {
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  return (
+    isSupabaseConfigured() &&
+    Boolean(serviceKey && !serviceKey.includes("your-supabase-service-role-key"))
+  );
+}
+
+export function isCloudinaryConfigured(): boolean {
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+  const apiKey = process.env.CLOUDINARY_API_KEY;
+  const apiSecret = process.env.CLOUDINARY_API_SECRET;
+  return Boolean(
+    cloudName &&
+      apiKey &&
+      apiSecret &&
+      !cloudName.includes("your-cloud-name") &&
+      !apiKey.includes("your-cloudinary-api-key") &&
+      !apiSecret.includes("your-cloudinary-api-secret")
+  );
+}
+
+export function isRazorpayConfigured(): boolean {
+  return Boolean(
+    process.env.RAZORPAY_KEY_ID &&
+      process.env.RAZORPAY_KEY_SECRET &&
+      process.env.RAZORPAY_WEBHOOK_SECRET
+  );
+}
+
+export function getAppUrl(): string {
+  const raw = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  return raw.replace(/\/+$/, "");
+}

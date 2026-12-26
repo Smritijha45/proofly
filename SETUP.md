@@ -57,7 +57,22 @@ Visit `http://localhost:3000`.
 3. Add environment variables from `.env.example` (`NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`).
 4. Deploy. Update `NEXT_PUBLIC_APP_URL` and Supabase Auth redirect URLs to match your live domain.
 
-## 7. Security Notes
+## 7. Profile Picture Uploads (Cloudinary)
+
+Profile pictures upload securely through `/api/profile/avatar` to Cloudinary, store the returned `secure_url` (and optional `avatar_public_id`) directly in Supabase `profiles`, and delete both the Cloudinary asset and database link when removed.
+
+1. Create a free account at [Cloudinary](https://cloudinary.com/).
+2. From the Cloudinary Dashboard, copy **Cloud Name**, **API Key**, and **API Secret**.
+3. Add them to `.env.local` (server-only, never `NEXT_PUBLIC_`):
+   ```env
+   CLOUDINARY_CLOUD_NAME=your-cloud-name
+   CLOUDINARY_API_KEY=your-cloudinary-api-key
+   CLOUDINARY_API_SECRET=your-cloudinary-api-secret
+   ```
+4. *(Recommended)* Run `supabase/migrations/0002_avatar_public_id.sql` in the Supabase SQL Editor so `avatar_public_id` is stored alongside `avatar_url`. (The route also supports URL-based deletion fallback if the column isn't added yet.)
+5. Restart `npm run dev` (or redeploy on Vercel after adding the env vars).
+
+## 8. Security Notes
 
 - Testimonial request links use `crypto.randomBytes(32)` tokens. Only the SHA-256 hash (`token_hash`) is stored in PostgreSQL.
 - Client submissions via `/request/[token]` are validated server-side with Zod, checked for expiration/revocation/one-time usage, and rate-limited via `submission_rate_limits`.
